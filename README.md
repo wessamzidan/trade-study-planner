@@ -1,12 +1,14 @@
 # Trade Study Planner
 
-An agent skill that builds an **export or import feasibility study** for any product and any country, and hands back three files:
+An agent skill that builds an **export or import feasibility study** for any product and any country, around three core files:
 
 | File | What it is | Who reads it |
 |---|---|---|
 | `study.docx` | The written study: findings, shortlist, financial case, risks, next steps, sources | Decision-maker |
 | `financial_model.xlsx` | Editable model with live formulas, scenarios, payback, provenance | Finance |
 | `dashboard.html` | Interactive dashboard: market ranking, partner detail, live what-if sliders | Everyone; works offline |
+
+Commissioning customers receive the **five-file bilingual package** built from the same data — separate English and Arabic PDFs, one bilingual Word study, one bilingual Excel workbook and the offline dashboard: [customer delivery workflow](references/customer_delivery.md). The single-language builders above remain available.
 
 It answers two questions from the same data:
 
@@ -63,7 +65,7 @@ Folder locations were taken from each tool's documentation in November 2026; che
 Install the agent skill at https://github.com/wessamzidan/trade-study-planner:
 clone it into your skills folder as "trade-study-planner", run
 `pip install -r requirements.txt` inside it, then run
-`python3 tests/run_all.py` and `python3 scripts/check_env.py --study-dir /tmp/tsp-check`
+`python3 scripts/check_env.py --study-dir /tmp/tsp-check`
 and tell me which data routes are available.
 ```
 
@@ -126,7 +128,7 @@ Each stage reads and writes fixed-name files in one study folder. `references/co
 ```bash
 S=studies/my-study
 python3 scripts/check_env.py --study-dir $S
-# write $S/inputs.json (see tests/demo_export/inputs.json)
+# write $S/inputs.json (schema and example: references/contracts.md, section 2)
 python3 scripts/trade_data.py plan --study-dir $S
 python3 scripts/trade_data.py fetch --study-dir $S        # or save connector/CSV results into $S/raw/
 python3 scripts/trade_data.py normalize --study-dir $S
@@ -137,13 +139,13 @@ python3 scripts/estimate_freight.py build --study-dir $S
 python3 scripts/tariff_tool.py init --study-dir $S        # then set-rate / set-info
 python3 scripts/tariff_tool.py check --study-dir $S
 python3 scripts/build_financial_model.py --study-dir $S
-# write $S/narrative.json (see tests/demo_export/narrative.json)
+# write $S/narrative.json (structure: references/contracts.md, section 9)
 python3 scripts/build_report.py --study-dir $S
 python3 scripts/build_dashboard.py --study-dir $S
 python3 scripts/validate_study.py --study-dir $S --stage 7
 ```
 
-Try it on the demos, which use synthetic data: open `tests/demo_export/dashboard.html`, or rebuild with the commands above using `--study-dir tests/demo_export`.
+Demo studies with synthetic data (`tests/demo_export`, `tests/demo_import`) live in the source repository, not in this zip: https://github.com/wessamzidan/trade-study-planner.
 
 ---
 
@@ -151,7 +153,7 @@ Try it on the demos, which use synthetic data: open `tests/demo_export/dashboard
 
 Judgement work (interview, shortlist, narrative, final QA) runs on the strongest model. Script runs and data collection go to a standard model, and single lookups to a fast one. In Claude these are the session model, `sonnet` and `haiku` subagents. See `references/model_routing.md` for other agent stacks.
 
-## 5. Repository layout
+## 5. Source repository layout
 
 ```
 SKILL.md                 the skill (planner instructions)
@@ -163,7 +165,7 @@ tools/package_skill.py   builds dist/trade-study-planner-skill.zip for upload
 docs/MAINTAINER_GUIDE.md releasing, mirroring to Forgejo, and the improvement roadmap
 ```
 
-Run all tests: `python3 tests/run_all.py`.
+The installed skill zip contains `SKILL.md`, `references/`, `scripts/` and `assets/` only; tests, tools and maintainer docs stay in the repository. Run all tests (in the repository): `python3 tests/run_all.py`.
 
 ## 6. Data and licences
 

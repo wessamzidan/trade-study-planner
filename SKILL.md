@@ -1,9 +1,11 @@
 ---
 name: trade-study-planner
-description: Builds an export or import feasibility study for any product and any country — trade-flow analysis, freight, tariffs and a financial case — delivered as a Word study, an Excel model and an interactive dashboard. Use whenever someone wants to evaluate selling a physical product abroad or sourcing one from abroad, e.g. "export study", "import study", "market entry analysis", "where should I export X", "where should I source Y", "landed cost", "sourcing analysis", "trade feasibility", "should I export X to Y" — even if they never say "study".
+description: Builds an export or import feasibility study for any product and any country — trade-flow analysis, freight, tariffs and a financial case — delivered as a Word study, an Excel model and an interactive dashboard. Use whenever someone wants to evaluate selling a physical product abroad or sourcing one from abroad, e.g. "export study", "import study", "market entry analysis", "where should I export X", "where should I source Y", "landed cost", "sourcing analysis", "trade feasibility", "should I export X to Y" — even if they never say "study". Also triggers in Arabic ("دراسة جدوى تصدير", "دراسة سوق للتصدير", "أين أصدّر منتجي"). Not for engineering trade studies that compare technical design options.
 ---
 
 # Trade Study Planner
+
+Toolkit build 2026-12-09. State this date when asked which version is running.
 
 Produces a client-ready feasibility study for one product (an HS code) and one home country, from either side of the trade:
 
@@ -12,7 +14,7 @@ Produces a client-ready feasibility study for one product (an HS code) and one h
 | `export` | Where should we sell, and does it pay? | destination markets | Defend · Expand · Open |
 | `import` | Where should we source, and what does it land at? | supplier countries | Keep · Develop · New source |
 
-Deliverables, all built from the same checked data: **`study.docx`** (the argument), **`financial_model.xlsx`** (the editable working model), **`dashboard.html`** (interactive: rankings, partner detail, live what-if). Two depths: `quick_scan` (market or supplier scan plus dashboard, no financials) and `full_study`.
+Build the internal study artifacts first. The commissioning customer receives an English PDF, an Arabic PDF, a bilingual DOCX, a bilingual Excel workbook and an offline dashboard with a language switch. A `quick_scan` covers market evidence and provides a workbook for scoping commercial inputs. A `full_study` adds a financial model and shipment-specific evidence. See [Customer delivery](references/customer_delivery.md).
 
 The work runs as seven stages that hand fixed-name JSON files to each other inside one study folder. `references/contracts.md` defines every file; read it before stage 2.
 
@@ -52,6 +54,9 @@ Then, with `TSP` = toolkit root and `STUDY` = a new folder `studies/<study_id>/`
 
 ```bash
 pip install -r $TSP/requirements.txt        # pandas, openpyxl, python-docx, searoute, matplotlib
+# If pip refuses (externally-managed-environment, PEP 668):
+#   python3 -m venv $TSP/.venv && $TSP/.venv/bin/pip install -r $TSP/requirements.txt
+#   then use $TSP/.venv/bin/python3 in place of python3 for every command in this skill.
 python3 $TSP/scripts/check_env.py --study-dir $STUDY
 ```
 
@@ -175,7 +180,7 @@ python3 $TSP/scripts/validate_study.py --study-dir $STUDY --stage 7   # must pas
 ```
 
 3. **Planner QA:** open the Word file and the dashboard, read the executive summary against `financial.json`, and check the verification checklist is honest.
-4. **Deliver** `study.docx`, `financial_model.xlsx` and `dashboard.html`. Where the host can publish an HTML page (for example as an artifact), publish the dashboard; otherwise send the file. In the message: the headline, the three files, and how many items are on the verification checklist. Nothing else.
+4. **Commissioning customer delivery.** Prepare the paired English and Arabic editorial copy and build the five-file package using [Customer delivery](references/customer_delivery.md). Review both PDFs, the bilingual Word document, the workbook and the offline dashboard. Full studies can disclose the client's costs and margins. Use synthetic examples for public demonstrations. Keep a study's source records separate from customer files.
 
 ## Stage map
 
