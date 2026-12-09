@@ -12,6 +12,7 @@ Exit codes: 0 when every REQUIRED package is installed, 2 otherwise (env.json is
 from __future__ import annotations
 
 import argparse
+import datetime
 import http.client
 import importlib.metadata as md
 import importlib.util
@@ -38,8 +39,11 @@ PACKAGES = [
 # Only presence is recorded. Values are never read into the output or printed.
 KEY_NAMES = ("COMTRADE_SUBSCRIPTION_KEY", "FREIGHTOS_API_KEY")
 
+# Probe two years back: annual Comtrade data lags, so that year certainly exists.
+_PROBE_YEAR = datetime.date.today().year - 2
+
 ENDPOINTS = {
-    "comtrade_api": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=818&period=2023&partnerCode=0&cmdCode=TOTAL&flowCode=X",
+    "comtrade_api": f"https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=818&period={_PROBE_YEAR}&partnerCode=0&cmdCode=TOTAL&flowCode=X",
     "wits": "https://wits.worldbank.org/API/V1/wits/datasource/trn/country/ALL",
     "freightos": "https://ship.freightos.com/api/shippingCalculator",
     "github_raw": "https://raw.githubusercontent.com/datasets/un-locode/main/README.md",

@@ -757,6 +757,7 @@ def build_lane(iso, lane, ctx):
         elif any(flags):
             notes.append("some chosen rates are all-in and some are not: no local charge was zeroed")
     out["all_in"] = all_in
+    out["selected_rate_expiries"] = [r.get("valid_until") for r in chosen_rates]
     out["local_charges"] = lc
     out["alternatives"] = alts
     out["coverage_gap"] = chosen_tier is None

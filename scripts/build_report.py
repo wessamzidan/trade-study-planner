@@ -437,7 +437,7 @@ def chart_freight(R, path):
 def chart_margin(R, path):
     if not HAVE_MPL:
         return None
-    lanes = [(iso, ln) for iso, ln in R.s["financial"]["lanes"].items() if ln.get("status") == "modelled" and ln.get("margin") is not None]
+    lanes = [(iso, ln) for iso, ln in R.s["financial"]["lanes"].items() if comparable_margin(ln)]
     if not lanes:
         return None
     fig, ax = plt.subplots(figsize=(7.2, 3.1))
@@ -851,10 +851,14 @@ def sec_short(R):
                 caption="Mirror check: what home reports versus what the partner reports")
 
 
+def comparable_margin(lane):
+    return lane.get("status") == "modelled" and lane.get("price_basis") == "user" and lane.get("margin") is not None
+
+
 def top_lane(fin):
     best = None
     for iso, ln in fin["lanes"].items():
-        if ln.get("status") == "modelled" and ln.get("margin") is not None and (best is None or ln["margin"] > fin["lanes"][best]["margin"]):
+        if comparable_margin(ln) and (best is None or ln["margin"] > fin["lanes"][best]["margin"]):
             best = iso
     return best
 
